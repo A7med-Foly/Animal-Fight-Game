@@ -869,7 +869,16 @@
                                 // Boss Death Logic
                                 if (enemy.type.includes('_boss')) {
                                     bossActive = false;
-                                    nextBossScore += 250;
+                                    
+                                    // Dynamic Difficulty: Increase gap between bosses
+                                    let margin = 250; // Default gap
+                                    if (bossCount === 2) margin = 500; // Big gap after Yeti (Level 2) to Dragon
+                                    if (bossCount >= 3) margin = 500; // Even bigger gap for late game
+                                    
+                                    // Ensure the next boss goal is set relative to current score
+                                    // so the player has to earn the margin points.
+                                    nextBossScore = score + margin;
+
                                     createFloatingText("VICTORY!", player.x, player.y - 50, '#fcd34d', 40);
                                     playSound('powerup');
                                     // Drop multiple hearts
