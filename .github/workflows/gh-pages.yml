@@ -4,6 +4,13 @@ on:
   push:
     branches: [main]
 
+# Grant the workflow explicit write permissions so the built-in GITHUB_TOKEN
+# can push the `gh-pages` branch. GitHub defaults to read-only for many tokens.
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
